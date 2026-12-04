@@ -33,12 +33,15 @@ To apply everything:
 
     stow --dir="$PWD" --target="$HOME" --no-folding fzf git kitty shell tmux tmux-service zsh
 
-## Claude window status
+## Claude settings
 
-After applying the `tmux` package with Stow, merge the hook entries from
-`~/.config/tmux/claude-hooks.json` into `~/.claude/settings.json`, preserving
-unrelated settings and hooks. Reload tmux with prefix + `r`, then start a new
-Claude session normally; no extra launch arguments are needed.
+There are some Claude hooks that add tmux Claude status indicators and,
+another one that blocks commands explicitly targeting `.env` files.
+
+Some settings need to be merged from ~/.config/tmux/claude-hooks.json into
+the ~/.claude/settings.json. The merge can be done with this command:
+
+    tmp="$(mktemp)" && jq -s '.[0] * {hooks: ((.[0].hooks // {}) + (.[1].hooks // {}))}' ~/.claude/settings.json ~/.config/tmux/claude-hooks.json > "$tmp" && mv "$tmp" ~/.claude/settings.json
 
 Active and inactive Catppuccin window tabs show bold `⟳` (working),
 `⏸` (waiting), or `✔` (done) beside the window name, using the theme's sky,

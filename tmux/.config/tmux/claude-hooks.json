@@ -13,11 +13,16 @@
     ],
     "PreToolUse": [
       {
+        "matcher": "Bash|PowerShell|Monitor",
         "hooks": [
           {
             "type": "command",
             "command": "bash \"$HOME/.config/tmux/tmux-claude-state.sh\" working",
             "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "jq -c 'select(.tool_input.command | test(\"(?<![\\\\w.-])\\\\.env(?![\\\\w-])\")) | {hookSpecificOutput: {hookEventName: \"PreToolUse\", permissionDecision: \"deny\"}}'"
           }
         ]
       }
