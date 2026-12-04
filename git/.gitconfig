@@ -11,3 +11,9 @@
 	enabled = true
 [include]
 	path = ~/.config/git/local
+[gpg]
+	format = ssh
+[user]
+	signingkey = ~/.ssh/id_signing_github.pub
+[commit]
+	gpgsign = true
