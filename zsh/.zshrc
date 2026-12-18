@@ -79,4 +79,13 @@ if [ -f "$HOME/.config/shell/local.zsh" ]; then
     . "$HOME/.config/shell/local.zsh"
 fi
 
+if (( $+commands[dotnet] )); then
+    _dotnet_zsh_complete() {
+        local -a opts
+        opts=("${(@f)$(dotnet complete "$BUFFER" --position "$CURSOR")}")
+        [[ -n $opts[1] ]] && compadd -- "${opts[@]}" || _files
+    }
+    compdef _dotnet_zsh_complete dotnet
+fi
+
 eval "$(direnv hook zsh)"
