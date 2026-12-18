@@ -17,3 +17,5 @@
 	signingkey = ~/.ssh/id_signing_github.pub
 [commit]
 	gpgsign = true
+[gpg "ssh"]
+	allowedSignersFile = ~/.config/git/allowed_signers
